@@ -1,11 +1,15 @@
 import { createDecipheriv } from 'crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'fs'
-import { basename, join } from 'path'
+import { readFileSync } from 'fs'
+import { writeAudio, type DecodedAudio } from './audio-output'
 
 const CORE_KEY = Buffer.from('hzHRAmso5kInbaxW', 'ascii')
 const KEY_PREFIX = Buffer.from('neteasecloudmusic', 'ascii')
 
 export function convertNcm(ncmFile: string, outputDir: string): string {
+  return writeAudio(ncmFile, outputDir, decodeNcm(ncmFile))
+}
+
+export function decodeNcm(ncmFile: string): DecodedAudio {
   const data = readFileSync(ncmFile)
   const magic = data.subarray(0, 8).toString('ascii')
   if (magic !== 'CTENFDAM') {
@@ -46,13 +50,7 @@ export function convertNcm(ncmFile: string, outputDir: string): string {
     audio = embedJpegCover(audio, image)
   }
 
-  const fileName = basename(ncmFile)
-  const dot = fileName.lastIndexOf('.')
-  const baseName = dot > 0 ? fileName.slice(0, dot) : fileName
-  mkdirSync(outputDir, { recursive: true })
-  const output = join(outputDir, `${baseName}.${format}`)
-  writeFileSync(output, audio)
-  return output
+  return { audio, format }
 }
 
 function aesEcbDecrypt(key: Buffer, data: Buffer): Buffer {

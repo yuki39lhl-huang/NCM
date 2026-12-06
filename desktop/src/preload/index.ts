@@ -1,23 +1,19 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
+import type { ConversionApi } from '../shared/conversion'
 
-interface ConvertStatus {
-  path: string
-  status: string
-  output?: string
-}
-
-const ncm = {
+const ncm: ConversionApi = {
   getOutputDir: (): Promise<string> => ipcRenderer.invoke('output-dir:get'),
   setOutputDir: (outputDir: string): Promise<void> => ipcRenderer.invoke('output-dir:set', outputDir),
-  pickFiles: (): Promise<string[]> => ipcRenderer.invoke('files:pick'),
-  pickFolder: (): Promise<string[]> => ipcRenderer.invoke('folder:pick'),
+  pickFiles: (format) => ipcRenderer.invoke('files:pick', format),
+  pickFolder: (format) => ipcRenderer.invoke('folder:pick', format),
   pickOutputDir: (): Promise<string> => ipcRenderer.invoke('output:pick'),
-  collect: (paths: string[]): Promise<string[]> => ipcRenderer.invoke('paths:collect', paths),
-  convert: (files: string[], outputDir: string): Promise<void> =>
-    ipcRenderer.invoke('convert', files, outputDir),
-  onStatus: (listener: (status: ConvertStatus) => void): (() => void) => {
+  pickKggKeys: () => ipcRenderer.invoke('kgg:pick-keys'),
+  collect: (paths, format) => ipcRenderer.invoke('paths:collect', paths, format),
+  convert: (files, outputDir, format, outputFormat, keyFile) =>
+    ipcRenderer.invoke('convert', files, outputDir, format, outputFormat, keyFile),
+  onStatus: (listener) => {
     const channel = 'convert-status'
-    const handler = (_event: Electron.IpcRendererEvent, status: ConvertStatus): void => {
+    const handler = (_event: Electron.IpcRendererEvent, status: Parameters<typeof listener>[0]): void => {
       listener(status)
     }
     ipcRenderer.on(channel, handler)
