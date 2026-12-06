@@ -8,11 +8,11 @@ KGG 会自动从本地酷狗数据库的下载记录和共享文件记录查找�
 
 ## 下载便携版
 
-现有 v1.0.0 便携版支持 NCM。KGG 和 MP3 转码功能可通过下方步骤运行或打包 v1.1.0 源码。便携版无需另外安装 Node.js 或 Electron。
+v1.1.0 Windows x64 便携版支持 NCM、KGG v5 和 MP3 转码。便携版无需另外安装 Node.js、Electron 或 FFmpeg。
 
-[下载 Windows 便携版](https://github.com/yuki39lhl-huang/NCM-/releases/download/v1.0.0/maid-in-portable.zip)
+[下载 Windows 便携版](https://github.com/yuki39lhl-huang/NCM/releases/download/v1.1.0/maid-in-portable.zip)
 
-也可以从 [Releases](https://github.com/yuki39lhl-huang/NCM-/releases/latest) 页面下载 `maid-in-portable.zip`。解压后的程序是 `maid in 彦斋.exe`，双击即可使用。GitHub 不能保留带空格和中文的下载文件名，所以发布页上的压缩包用了英文名。
+也可以从 [Releases](https://github.com/yuki39lhl-huang/NCM/releases/latest) 页面下载 `maid-in-portable.zip`。解压后双击 `maid in 彦斋.exe` 即可使用。
 
 第一次打开时，Windows 可能提示未知发布者，选择仍要运行。
 

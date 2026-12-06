@@ -34,7 +34,7 @@
     ],
     "files": [
       "out/**/*",
-      "icon/**/*"
+      "icon/maid in 彦斋.png"
     ],
     "win": {
       "target": "portable",
